@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="rose">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Un univers rien que pour Maiwenn." />
+  <title>Maiwenn ✦</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-bg" id="page-bg" aria-hidden="true">
+    <img class="page-bg-img" id="page-bg-img" alt="" />
+  </div>
+  <div class="page-bg-overlay" id="page-bg-overlay" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+  <div class="orb orb-3" aria-hidden="true"></div>
+
+  <!-- Panneau réglages -->
+  <aside class="settings-panel" id="settings-panel" aria-hidden="true">
+    <div class="settings-header">
+      <h3>Options</h3>
+      <button class="btn-icon" id="close-settings" aria-label="Fermer">✕</button>
+    </div>
+    <div class="settings-body">
+      <div class="setting-group">
+        <label>Thème couleur</label>
+        <div class="theme-picker" id="theme-picker">
+          <button data-theme="rose" class="theme-swatch active" title="Rose" style="--swatch:#e8a4c4"></button>
+          <button data-theme="lavande" class="theme-swatch" title="Lavande" style="--swatch:#b8a0e8"></button>
+          <button data-theme="ocean" class="theme-swatch" title="Océan" style="--swatch:#7ec8e3"></button>
+          <button data-theme="gold" class="theme-swatch" title="Doré" style="--swatch:#e8c47a"></button>
+          <button data-theme="light" class="theme-swatch" title="Clair" style="--swatch:#f0e8f5"></button>
+        </div>
+      </div>
+      <div class="setting-group">
+        <label>Arrière-plan photo</label>
+        <div class="bg-picker" id="bg-picker"></div>
+        <label class="bg-upload" for="bg-upload">
+          + Ajouter une photo depuis ton PC
+        </label>
+        <input type="file" id="bg-upload" accept="image/*" hidden />
+        <button type="button" class="bg-clear" id="bg-clear" hidden>Retirer le fond photo</button>
+        <label class="setting-inline-label" for="bg-overlay-range">Assombrir le fond (lisibilité)</label>
+        <input type="range" id="bg-overlay-range" class="overlay-slider" min="0" max="90" value="65" />
+      </div>
+      <div class="setting-group">
+        <label class="toggle-label">
+          <span>Particules flottantes</span>
+          <input type="checkbox" id="toggle-particles" checked />
+          <span class="toggle-switch"></span>
+        </label>
+      </div>
+      <div class="setting-group">
+        <label class="toggle-label">
+          <span>Musique de fond</span>
+          <input type="checkbox" id="toggle-music" />
+          <span class="toggle-switch"></span>
+        </label>
+      </div>
+      <div class="setting-group">
+        <label class="toggle-label">
+          <span>Mode réduit (moins d'animations)</span>
+          <input type="checkbox" id="toggle-reduced" />
+          <span class="toggle-switch"></span>
+        </label>
+      </div>
+      <p class="settings-hint">Tes préférences sont sauvegardées sur cet appareil.</p>
+    </div>
+  </aside>
+  <div class="settings-overlay" id="settings-overlay"></div>
+
+  <nav class="nav">
+    <a href="#accueil" class="logo" id="nav-logo">M.</a>
+    <ul class="nav-links" id="nav-links"></ul>
+    <div class="nav-actions">
+      <button class="btn-icon nav-settings" id="open-settings" aria-label="Réglages">⚙</button>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Lecteur musique flottant -->
+  <div class="music-player" id="music-player" hidden>
+    <button class="music-toggle" id="music-toggle" aria-label="Lecture / pause">▶</button>
+    <div class="music-info">
+      <span class="music-title" id="music-title">—</span>
+      <span class="music-artist" id="music-artist">—</span>
+    </div>
+    <div class="music-tracks" id="music-tracks"></div>
+  </div>
+
+  <main>
+    <!-- HERO -->
+    <section id="accueil" class="hero">
+      <p class="hero-eyebrow reveal" id="hero-eyebrow"></p>
+      <h1 class="hero-title reveal" id="hero-title"></h1>
+      <p class="hero-sub reveal" id="hero-sub"></p>
+
+      <div class="hero-counters reveal">
+        <div class="counter-box">
+          <span class="counter-value" id="days-together">—</span>
+          <span class="counter-label">jours ensemble</span>
+        </div>
+        <div class="counter-box">
+          <span class="counter-value" id="live-clock">—</span>
+          <span class="counter-label">heure actuelle</span>
+        </div>
+      </div>
+
+      <div class="hero-actions reveal">
+        <a href="#pour-toi" class="cta" id="hero-cta">
+          <span>Explorer</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </a>
+        <button class="cta cta-secondary" id="btn-surprise">✦ Surprise</button>
+      </div>
+
+      <div class="scroll-hint reveal" aria-hidden="true"><span></span></div>
+    </section>
+
+    <!-- STATS -->
+    <section class="section stats-section" id="stats">
+      <div class="stats-grid" id="stats-grid"></div>
+    </section>
+
+    <!-- QUALITÉS -->
+    <section id="pour-toi" class="section pour-toi">
+      <div class="section-header reveal">
+        <span class="tag">Pour toi</span>
+        <h2>Ce que je vois<br /><em>en toi</em></h2>
+        <p class="section-desc">Six raisons parmi des milliers — clique sur une carte pour en savoir plus.</p>
+      </div>
+      <div class="cards cards-expanded" id="qualites-cards"></div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section id="histoire" class="section timeline-section">
+      <div class="section-header reveal">
+        <span class="tag">Notre histoire</span>
+        <h2>La frise de<br /><em>nous deux</em></h2>
+      </div>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <!-- GALERIE -->
+    <section id="moments" class="section moments">
+      <div class="section-header reveal">
+        <span class="tag">Nos moments</span>
+        <h2>Des souvenirs<br /><em>à garder</em></h2>
+      </div>
+      <div class="gallery-filters reveal" id="gallery-filters">
+        <button class="filter-btn active" data-filter="all">Tout</button>
+        <button class="filter-btn" data-filter="ensemble">Ensemble</button>
+        <button class="filter-btn" data-filter="elle">Elle</button>
+        <button class="filter-btn" data-filter="voyage">Voyages</button>
+      </div>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <!-- LETTRES -->
+    <section id="lettres" class="section lettres-section">
+      <div class="section-header reveal">
+        <span class="tag">Pour les moments difficiles</span>
+        <h2>Lettres<br /><em>à ouvrir</em></h2>
+        <p class="section-desc">Clique sur une enveloppe quand tu en as besoin.</p>
+      </div>
+      <div class="lettres-grid" id="lettres-grid"></div>
+    </section>
+
+    <!-- BUCKET LIST -->
+    <section id="reves" class="section bucket-section">
+      <div class="section-header reveal">
+        <span class="tag">Nos rêves</span>
+        <h2>Bucket list<br /><em>à deux</em></h2>
+      </div>
+      <ul class="bucket-list" id="bucket-list"></ul>
+      <p class="bucket-progress reveal">Progression : <strong id="bucket-progress">0%</strong></p>
+    </section>
+
+    <!-- FUN FACTS -->
+    <section id="fun" class="section fun-section">
+      <div class="section-header reveal">
+        <span class="tag">Petits secrets</span>
+        <h2>Tout sur<br /><em>Maiwenn</em></h2>
+      </div>
+      <div class="fun-grid" id="fun-facts"></div>
+    </section>
+
+    <!-- PLAYLIST -->
+    <section id="musique" class="section music-section">
+      <div class="section-header reveal">
+        <span class="tag">Bande-son</span>
+        <h2>Nos<br /><em>musiques</em></h2>
+      </div>
+      <div class="playlist" id="playlist"></div>
+    </section>
+
+    <!-- MESSAGE -->
+    <section id="message" class="section message">
+      <div class="message-box reveal" id="message-box">
+        <span class="tag" id="message-tag"></span>
+        <blockquote id="message-text"></blockquote>
+        <p class="signature" id="message-signature"></p>
+        <div class="message-actions">
+          <button class="btn-outline" id="btn-copy-message">Copier le message</button>
+          <button class="btn-outline" id="btn-confetti">Lancer des cœurs ♡</button>
+        </div>
+        <div class="hearts" aria-hidden="true"><span>♡</span><span>♡</span><span>♡</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Fait avec amour pour <strong id="footer-name">Maiwenn</strong> · <span id="year"></span></p>
+    <button class="footer-secret" id="footer-secret" title="">♡</button>
+  </footer>
+
+  <!-- Modales -->
+  <div class="modal" id="modal-lettre" role="dialog" aria-modal="true" hidden>
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <button class="btn-icon modal-close" aria-label="Fermer">✕</button>
+      <h3 id="modal-lettre-titre"></h3>
+      <p id="modal-lettre-contenu"></p>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-lightbox" role="dialog" aria-modal="true" hidden>
+    <div class="modal-backdrop"></div>
+    <div class="modal-content lightbox-content">
+      <button class="btn-icon modal-close" aria-label="Fermer">✕</button>
+      <img id="lightbox-img" src="" alt="" />
+      <p id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <audio id="audio-player" preload="none"></audio>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
